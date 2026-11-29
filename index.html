@@ -22,6 +22,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script type="module" src="js/three-scene.js?v=room-tour-39"></script>
+    <script type="module" src="js/campus-scene.js?v=campus-1"></script>
     <script type="module" src="js/tech-globe.js?v=globe-6"></script>
     <script type="module" src="js/process-scene.js?v=process-4"></script>
     <script src="js/animations.js?v=room-tour" defer></script>
@@ -105,6 +106,45 @@
 
       <section class="intro-strip" aria-label="Introduction">
         <span>THOUGHTFUL BY DESIGN</span><i></i><span>ENGINEERED FOR IMPACT</span><i></i><span>BUILT FOR WHAT'S NEXT</span>
+      </section>
+
+      <section class="campus-experience" id="campus" aria-labelledby="campus-title">
+        <canvas id="campus-canvas" aria-label="Explorable Championjay Technology campus"></canvas>
+        <div class="campus-fallback" aria-hidden="true">
+          <strong>CHAMPIONJAY CAMPUS</strong>
+          <span>Use the destination list to explore the portfolio.</span>
+        </div>
+        <header class="campus-hud">
+          <div>
+            <span class="campus-kicker">CHAMPIONJAY TECHNOLOGY / 3D CAMPUS</span>
+            <h2 id="campus-title">Explore the campus.</h2>
+          </div>
+          <button type="button" class="campus-map-toggle" aria-expanded="false" aria-controls="campus-map">Campus map</button>
+        </header>
+        <aside class="campus-map" id="campus-map" aria-label="Campus destinations">
+          <span class="campus-map-title">DESTINATIONS</span>
+          <div class="campus-destinations"></div>
+        </aside>
+        <div class="campus-interaction" role="status" aria-live="polite">
+          <small id="campus-interaction-kicker">CAMPUS</small>
+          <strong id="campus-interaction-name">Choose a destination</strong>
+          <span id="campus-interaction-copy">Use WASD or the campus controls.</span>
+          <button type="button" id="campus-enter">Open destination <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="campus-controls" aria-label="Desktop movement controls">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+          <small>MOVE</small>
+          <span><kbd>SHIFT</kbd></span>
+          <small>RUN</small>
+          <span><kbd>E</kbd></span>
+          <small>ENTER</small>
+        </div>
+        <div class="campus-mobile-controls" aria-label="Mobile campus controls">
+          <button type="button" data-campus-key="w" aria-label="Move forward">▲</button>
+          <button type="button" data-campus-key="a" aria-label="Move left">◀</button>
+          <button type="button" data-campus-key="s" aria-label="Move backward">▼</button>
+          <button type="button" data-campus-key="d" aria-label="Move right">▶</button>
+        </div>
       </section>
 
       <section class="section about-section section-shell" id="about">

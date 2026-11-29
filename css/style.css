@@ -326,6 +326,35 @@ body.studio-lights-on .tech-selection { color: #51485b; text-shadow: none; borde
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.campus-experience { position: relative; height: 760px; min-height: 620px; overflow: hidden; background: #b9d8ef; isolation: isolate; border-bottom: 1px solid var(--line); }
+#campus-canvas { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.campus-fallback { display: none; position: absolute; z-index: 1; inset: 0; place-content: center; text-align: center; background: linear-gradient(145deg,#dff1f6,#8aaeb5); color: #26384a; }
+.campus-fallback.is-visible { display: grid; }
+.campus-fallback strong { font-size: clamp(32px,7vw,80px); letter-spacing:-.08em; }
+.campus-fallback span { margin-top: 12px; }
+.campus-hud { position: absolute; z-index: 3; top: 28px; right: var(--page-gutter); left: var(--page-gutter); display: flex; align-items: start; justify-content: space-between; pointer-events: none; }
+.campus-kicker { color: #35516a; font: 8px var(--mono); letter-spacing:.12em; }
+.campus-hud h2 { margin: 7px 0 0; color:#18304a; font-size: clamp(32px,4.3vw,58px); line-height:1; letter-spacing:-.07em; }
+.campus-map-toggle { min-height:42px; padding:0 13px; color:#2c4a63; font-size:10px; background:rgba(248,251,249,.78); border:1px solid rgba(40,76,105,.24); backdrop-filter:blur(12px); cursor:pointer; pointer-events:auto; }
+.campus-map { position:absolute; z-index:3; top:112px; right:var(--page-gutter); width:220px; padding:12px; background:rgba(245,249,247,.86); border:1px solid rgba(42,78,104,.22); box-shadow:0 20px 60px rgba(39,70,89,.16); backdrop-filter:blur(14px); transform:translateX(calc(100% + var(--page-gutter))); transition:transform .28s; }
+.campus-map.is-open { transform:none; }
+.campus-map-title { display:block; margin-bottom:8px; color:#5e7180; font:8px var(--mono); letter-spacing:.12em; }
+.campus-destinations { display:grid; gap:4px; }
+.campus-destinations button { display:grid; grid-template-columns:28px 1fr; align-items:center; min-height:36px; padding:0 8px; color:#294255; text-align:left; background:transparent; border:1px solid transparent; cursor:pointer; }
+.campus-destinations button:hover { background:rgba(125,164,189,.12); border-color:rgba(42,78,104,.14); }
+.campus-destinations button span { color:#71879a; font:7px var(--mono); }
+.campus-destinations button strong { font-size:9px; }
+.campus-interaction { position:absolute; z-index:3; left:var(--page-gutter); bottom:78px; width:min(310px,calc(100% - var(--page-gutter)*2)); padding:14px 15px; color:#20384d; background:rgba(248,251,249,.88); border:1px solid rgba(42,78,104,.22); backdrop-filter:blur(14px); box-shadow:0 18px 50px rgba(39,70,89,.14); }
+.campus-interaction small { display:block; color:#71879a; font:7px var(--mono); letter-spacing:.12em; }
+.campus-interaction strong { display:block; margin-top:4px; font-size:15px; }
+.campus-interaction > span { display:block; min-height:38px; margin-top:5px; color:#5a6d7c; font-size:10px; line-height:1.7; }
+.campus-interaction button { display:inline-flex; align-items:center; gap:10px; min-height:34px; margin-top:8px; padding:0 10px; color:#f7fbff; background:#496a87; border:1px solid #496a87; cursor:pointer; }
+.campus-interaction button:disabled { opacity:.45; cursor:default; }
+.campus-controls { position:absolute; z-index:3; right:var(--page-gutter); bottom:24px; display:flex; align-items:center; gap:7px; color:#35516a; font:7px var(--mono); }
+.campus-controls span { display:flex; gap:3px; }
+.campus-controls kbd { display:grid; place-items:center; min-width:26px; height:26px; padding:0 5px; color:#35516a; background:rgba(248,251,249,.82); border:1px solid rgba(42,78,104,.22); border-radius:3px; box-shadow:none; font:8px var(--mono); }
+.campus-controls small { margin-right:5px; }
+.campus-mobile-controls { display:none; }
 .site-header { position: absolute; background: linear-gradient(180deg,rgba(8,9,13,.78),transparent); }
 .room-experience { position: relative; width: 100%; height: 100svh; min-height: 640px; overflow: hidden; background: #0a0c12; isolation: isolate; touch-action: pan-y; }
 .room-experience.is-turning { cursor: grabbing; }
