@@ -25,6 +25,11 @@ try {
   let active = true;
   let speed = 0;
   let heading = Math.PI;
+  let cameraYaw = Math.PI;
+  let cameraDistance = 9;
+  let isCameraDragging = false;
+  let lastCameraX = 0;
+  let lastCameraY = 0;
 
   scene.add(new THREE.HemisphereLight("#dff3ff", "#71875a", 2.6));
   const sun = new THREE.DirectionalLight("#fff3d5", 3.4);
@@ -219,7 +224,10 @@ try {
   function teleportTo(destination) {
     player.position.set(destination.position[0], 0, destination.position[2] + destination.size[2] / 2 + 4);
     heading = destination.position[2] > player.position.z ? 0 : Math.PI;
+    cameraYaw = heading;
     updateInteraction(destination);
+    map?.classList.remove("is-open");
+    mapToggle?.setAttribute("aria-expanded", "false");
   }
 
   function collides(position) {
@@ -233,6 +241,10 @@ try {
   const movementKeys = new Set(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","shift"]);
   window.addEventListener("keydown", (event) => {
     const key = event.key.toLowerCase();
+    if (key === "escape") {
+      map?.classList.remove("is-open");
+      mapToggle?.setAttribute("aria-expanded", "false");
+    }
     if (movementKeys.has(key)) {
       event.preventDefault();
       keys.add(key);
@@ -243,11 +255,35 @@ try {
 
   document.querySelectorAll("[data-campus-key]").forEach((button) => {
     const key = button.dataset.campusKey;
-    const press = (event) => { event.preventRepeat?.(); keys.add(key); };
     button.addEventListener("pointerdown", (event) => { event.preventDefault(); keys.add(key); });
     button.addEventListener("pointerup", () => keys.delete(key));
     button.addEventListener("pointerleave", () => keys.delete(key));
+    button.addEventListener("pointercancel", () => keys.delete(key));
   });
+
+  canvas.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" && event.isPrimary === false) return;
+    isCameraDragging = true;
+    lastCameraX = event.clientX;
+    lastCameraY = event.clientY;
+    canvas.classList.add("is-camera-dragging");
+  });
+  window.addEventListener("pointermove", (event) => {
+    if (!isCameraDragging) return;
+    const deltaX = event.clientX - lastCameraX;
+    const deltaY = event.clientY - lastCameraY;
+    cameraYaw -= deltaX * 0.006;
+    lastCameraX = event.clientX;
+    lastCameraY = event.clientY;
+  }, { passive: true });
+  window.addEventListener("pointerup", () => {
+    isCameraDragging = false;
+    canvas.classList.remove("is-camera-dragging");
+  });
+  canvas.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    cameraDistance = THREE.MathUtils.clamp(cameraDistance + event.deltaY * 0.008, 6, 14);
+  }, { passive: false });
 
   function resize() {
     const bounds = campus.getBoundingClientRect();
@@ -270,15 +306,18 @@ try {
     speed += (targetSpeed - speed) * 0.12;
 
     if (moving) {
-      const dx = (right ? 1 : 0) - (left ? 1 : 0);
-      const dz = (backward ? 1 : 0) - (forward ? 1 : 0);
+      const lateral = (right ? 1 : 0) - (left ? 1 : 0);
+      const longitudinal = (forward ? 1 : 0) - (backward ? 1 : 0);
+      const forwardAxis = new THREE.Vector3(-Math.sin(cameraYaw), 0, -Math.cos(cameraYaw));
+      const rightAxis = new THREE.Vector3(-forwardAxis.z, 0, forwardAxis.x);
+      const moveDirection = forwardAxis.multiplyScalar(longitudinal).add(rightAxis.multiplyScalar(lateral));
+      if (moveDirection.lengthSq() > 0) moveDirection.normalize();
       const delta = Math.min(clock.getDelta(), 0.05);
-      const length = Math.hypot(dx, dz) || 1;
       const next = player.position.clone();
-      next.x += (dx / length) * speed * delta;
-      next.z += (dz / length) * speed * delta;
+      next.x += moveDirection.x * speed * delta;
+      next.z += moveDirection.z * speed * delta;
       if (!collides(next)) player.position.copy(next);
-      heading = Math.atan2(dx, dz);
+      heading = Math.atan2(moveDirection.x, moveDirection.z);
       player.rotation.y = THREE.MathUtils.lerp(player.rotation.y, heading, 0.18);
     } else {
       clock.getDelta();
@@ -288,7 +327,7 @@ try {
       .map((building) => ({ building, distance: player.position.distanceTo(new THREE.Vector3(building.destination.position[0], 0, building.destination.position[2])) }))
       .sort((a, b) => a.distance - b.distance)[0];
     if (nearest && nearest.distance < 10) updateInteraction(nearest.building.destination);
-    else if (activeDestination?.id !== "entrance") updateInteraction(null);
+    else updateInteraction(null);
 
     buildings.forEach(({ destination, body }) => {
       const near = activeDestination?.id === destination.id;
@@ -296,7 +335,7 @@ try {
       body.material.emissiveIntensity = near ? 0.22 : 0;
     });
 
-    const cameraOffset = new THREE.Vector3(Math.sin(heading) * 9, 7.2, Math.cos(heading) * 9);
+    const cameraOffset = new THREE.Vector3(Math.sin(cameraYaw) * cameraDistance, 7.2, Math.cos(cameraYaw) * cameraDistance);
     const cameraTarget = player.position.clone().add(new THREE.Vector3(0, 2.2, 0));
     camera.position.lerp(cameraTarget.clone().add(cameraOffset), 0.08);
     camera.lookAt(cameraTarget);

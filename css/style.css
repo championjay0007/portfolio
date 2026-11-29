@@ -328,6 +328,7 @@ body.studio-lights-on .tech-selection { color: #51485b; text-shadow: none; borde
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .campus-experience { position: relative; height: 760px; min-height: 620px; overflow: hidden; background: #b9d8ef; isolation: isolate; border-bottom: 1px solid var(--line); }
 #campus-canvas { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#campus-canvas.is-camera-dragging { cursor: grabbing; }
 .campus-fallback { display: none; position: absolute; z-index: 1; inset: 0; place-content: center; text-align: center; background: linear-gradient(145deg,#dff1f6,#8aaeb5); color: #26384a; }
 .campus-fallback.is-visible { display: grid; }
 .campus-fallback strong { font-size: clamp(32px,7vw,80px); letter-spacing:-.08em; }
