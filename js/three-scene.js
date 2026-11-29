@@ -87,6 +87,8 @@ if (canvas && room) {
     const brightRoomColor = new THREE.Color("#eee8f1");
     const minZoom = 1;
     const maxZoom = 2.4;
+    const petRaycaster = new THREE.Raycaster();
+    const petPointer = new THREE.Vector2();
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
     renderer.shadowMap.enabled = !isMobile && !reducedMotion.matches;
@@ -152,6 +154,10 @@ if (canvas && room) {
       foliageLight: new THREE.MeshStandardMaterial({ color: 0x78a76f, roughness: 0.68 }),
       flower: new THREE.MeshStandardMaterial({ color: 0xe9b8cb, roughness: 0.48 }),
       flowerWarm: new THREE.MeshStandardMaterial({ color: 0xf1d49a, roughness: 0.52 }),
+      petFur: new THREE.MeshStandardMaterial({ color: 0xd9d8d2, roughness: 0.82 }),
+      petFurDark: new THREE.MeshStandardMaterial({ color: 0x8b8b85, roughness: 0.88 }),
+      petNose: new THREE.MeshStandardMaterial({ color: 0x17171b, roughness: 0.42 }),
+      petCollar: new THREE.MeshStandardMaterial({ color: 0x819cff, roughness: 0.42, metalness: 0.22 }),
       doorGlass: new THREE.MeshStandardMaterial({ color: 0x29304a, roughness: 0.24, metalness: 0.48, transparent: true, opacity: 0.6 })
     };
     const roomSurfaceColors = [
@@ -1417,6 +1423,129 @@ if (canvas && room) {
       }
     }
 
+    const pet = new THREE.Group();
+    pet.position.set(2.18, 0.02, 3.42);
+    pet.scale.setScalar(0.82);
+    scene.add(pet);
+
+    const petHitMeshes = [];
+    function addPetPart(geometry, material, position, scale) {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.set(...position);
+      if (scale) mesh.scale.set(...scale);
+      mesh.castShadow = true;
+      pet.add(mesh);
+      petHitMeshes.push(mesh);
+      return mesh;
+    }
+
+    const petBody = addPetPart(
+      new THREE.CapsuleGeometry(0.34, 0.62, 5, 12),
+      materials.petFur,
+      [0, 0.48, 0],
+      [1, 0.82, 1.18]
+    );
+    petBody.rotation.x = Math.PI / 2;
+    const petHead = addPetPart(
+      new THREE.SphereGeometry(0.43, 18, 14),
+      materials.petFur,
+      [0, 0.92, -0.58],
+      [1.08, 0.92, 1]
+    );
+    addPetPart(
+      new THREE.SphereGeometry(0.25, 16, 12),
+      materials.petFur,
+      [0, 0.78, -0.91],
+      [1.05, 0.55, 0.72]
+    );
+    addPetPart(
+      new THREE.SphereGeometry(0.09, 12, 8),
+      materials.petNose,
+      [0, 0.82, -1.08],
+      [1, 0.72, 0.8]
+    );
+
+    const petEyes = [];
+    for (const side of [-1, 1]) {
+      petEyes.push(addPetPart(
+        new THREE.SphereGeometry(0.055, 10, 8),
+        materials.pupil,
+        [side * 0.16, 0.98, -0.91],
+        [1, 1.25, 0.45]
+      ));
+      const ear = addPetPart(
+        new THREE.ConeGeometry(0.16, 0.42, 10),
+        materials.petFurDark,
+        [side * 0.36, 1.16, -0.48],
+        [0.9, 1, 0.48]
+      );
+      ear.rotation.z = side * -0.32;
+      ear.rotation.x = -0.12;
+    }
+
+    const petLegs = [];
+    for (const side of [-1, 1]) {
+      petLegs.push(addPetPart(
+        new THREE.CapsuleGeometry(0.09, 0.38, 4, 8),
+        materials.petFur,
+        [side * 0.24, 0.22, -0.28],
+        [1, 1, 1]
+      ));
+      addPetPart(
+        new THREE.CapsuleGeometry(0.09, 0.38, 4, 8),
+        materials.petFur,
+        [side * 0.24, 0.22, 0.32],
+        [1, 1, 1]
+      );
+    }
+
+    const petCollar = addPetPart(
+      new THREE.TorusGeometry(0.31, 0.035, 8, 20),
+      materials.petCollar,
+      [0, 0.72, -0.56],
+      [1, 0.82, 1]
+    );
+    petCollar.rotation.x = Math.PI / 2;
+
+    const petTail = new THREE.Group();
+    petTail.position.set(0, 0.65, 0.62);
+    pet.add(petTail);
+    const petTailMesh = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.075, 0.52, 4, 8),
+      materials.petFur
+    );
+    petTailMesh.position.y = 0.22;
+    petTailMesh.rotation.z = -0.72;
+    petTailMesh.castShadow = true;
+    petTail.add(petTailMesh);
+
+    let petReactionStart = null;
+    let petReactionTimer = 0;
+    const petReaction = document.querySelector(".room-pet-reaction");
+    const petTrigger = document.querySelector(".room-pet-trigger");
+    const petMessages = [
+      "CJ spotted you. Tail mode!",
+      "CJ approves this project.",
+      "Companion boost activated.",
+      "Good click. More curiosity!",
+      "CJ says: build something bold."
+    ];
+    let petMessageIndex = 0;
+
+    function triggerPetReaction() {
+      stopRoomTour();
+      petReactionStart = clock.getElapsedTime();
+      petReactionTimer = 2.1;
+      petMessageIndex = (petMessageIndex + 1) % petMessages.length;
+      if (petReaction) {
+        petReaction.innerHTML = `<span aria-hidden="true">•</span> ${petMessages[petMessageIndex]}`;
+        petReaction.classList.add("is-visible");
+        window.setTimeout(() => petReaction.classList.remove("is-visible"), 2200);
+      }
+      requestRender();
+    }
+    petTrigger?.addEventListener("click", triggerPetReaction);
+
     function smoothstep(edge0, edge1, value) {
       const amount = THREE.MathUtils.clamp((value - edge0) / (edge1 - edge0), 0, 1);
       return amount * amount * (3 - 2 * amount);
@@ -1572,6 +1701,16 @@ if (canvas && room) {
 
     room.addEventListener("pointerdown", (event) => {
       if (event.target.closest(".room-bottom, .site-header") || event.pointerType === "touch") return;
+      if (event.target === canvas) {
+        const bounds = canvas.getBoundingClientRect();
+        petPointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+        petPointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+        petRaycaster.setFromCamera(petPointer, camera);
+        if (petRaycaster.intersectObjects(petHitMeshes, false).length) {
+          triggerPetReaction();
+          return;
+        }
+      }
       stopRoomTour();
       isDragging = true;
       lastPointerX = event.clientX;
@@ -1659,6 +1798,35 @@ if (canvas && room) {
       frame = 0;
       if (!active || document.hidden) return;
       const elapsed = clock.getElapsedTime();
+      const petIdle = reducedMotion.matches ? 0 : Math.sin(elapsed * 2.2);
+      pet.position.y = petReactionStart === null ? petIdle * 0.018 : pet.position.y;
+      petTail.rotation.z = petReactionStart === null
+        ? -0.12 + petIdle * 0.28
+        : -0.12 + Math.sin(elapsed * 12) * 0.62;
+      petHead.rotation.z = petReactionStart === null
+        ? Math.sin(elapsed * 0.8) * 0.035
+        : Math.sin(elapsed * 7) * 0.09;
+      petLegs.forEach((leg, index) => {
+        leg.rotation.z = petReactionStart === null
+          ? Math.sin(elapsed * 2.2 + index * Math.PI) * 0.018
+          : Math.sin(elapsed * 9 + index * 1.5) * 0.08;
+      });
+      if (petReactionStart !== null) {
+        const reactionAge = elapsed - petReactionStart;
+        if (reactionAge < 2.1) {
+          const jump = reactionAge < 0.8
+            ? Math.sin((reactionAge / 0.8) * Math.PI)
+            : Math.sin(((reactionAge - 0.8) / 1.3) * Math.PI) * 0.35;
+          pet.position.y = THREE.MathUtils.clamp(jump, 0, 1) * 0.46;
+          petHead.rotation.x = Math.sin(reactionAge * 8) * 0.08;
+        } else {
+          petReactionStart = null;
+          pet.position.y = 0.02;
+          petHead.rotation.set(0, 0, 0);
+        }
+      } else {
+        pet.position.y = 0.02 + petIdle * 0.018;
+      }
       if (arrivalStart === null && !arrivalPlayed && !reducedMotion.matches) {
         arrivalStart = elapsed;
         arrivalPlayed = true;
@@ -1751,7 +1919,7 @@ if (canvas && room) {
       const lookHeightMoving = !isMobile && Math.abs(targetLook.y - wallLookHeight) > 0.01;
       const lightingInProgress = Math.abs(targetLightBlend - lightBlend) > 0.005;
       const zoomMoving = Math.abs(camera.fov - targetFov) > 0.01;
-      if (arrivalInProgress || studioStoryStart !== null || roomTourPlaying || lookingInProgress || cameraMoving || lookHeightMoving || lightingInProgress || zoomMoving) frame = requestAnimationFrame(renderFrame);
+      if (arrivalInProgress || studioStoryStart !== null || petReactionStart !== null || roomTourPlaying || lookingInProgress || cameraMoving || lookHeightMoving || lightingInProgress || zoomMoving) frame = requestAnimationFrame(renderFrame);
     }
 
     function requestRender() {

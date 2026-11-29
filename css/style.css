@@ -342,6 +342,15 @@ body.studio-lights-on .tech-selection { color: #51485b; text-shadow: none; borde
 .room-work-link:hover { background: #c1ceff; transform: translateY(-2px); }
 .room-work-link span { font-size: 15px; line-height: 1; }
 .room-work-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.room-pet-trigger { position: absolute; z-index: 4; right: calc(var(--page-gutter) + 52px); bottom: 91px; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 7px 12px 7px 8px; color: #eceef7; text-align: left; background: rgba(12,14,20,.78); border: 1px solid rgba(164,186,255,.28); backdrop-filter: blur(14px); cursor: pointer; pointer-events: auto; transition: transform .25s,border-color .25s,background .25s; }
+.room-pet-trigger:hover { transform: translateY(-3px); border-color: rgba(164,186,255,.62); background: rgba(25,29,43,.92); }
+.room-pet-trigger:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.room-pet-trigger-icon { display: grid; place-items: center; width: 36px; height: 36px; font-size: 16px; background: rgba(164,186,255,.11); border: 1px solid rgba(164,186,255,.18); }
+.room-pet-trigger small { display: block; color: #9ca2b7; font: 6px var(--mono); letter-spacing: .11em; }
+.room-pet-trigger strong { display: block; margin-top: 2px; font-size: 10px; }
+.room-pet-reaction { position: absolute; z-index: 4; right: calc(var(--page-gutter) + 52px); bottom: 151px; max-width: 220px; padding: 8px 11px; color: #e9ebf5; font: 8px var(--mono); letter-spacing: .04em; background: rgba(12,14,20,.82); border: 1px solid rgba(164,186,255,.22); opacity: 0; transform: translateY(7px); pointer-events: none; transition: opacity .22s,transform .22s; }
+.room-pet-reaction span { color: #b3ecc9; }
+.room-pet-reaction.is-visible { opacity: 1; transform: none; }
 .room-availability { position: absolute; z-index: 2; top: 113px; right: var(--page-gutter); display: flex; align-items: center; gap: 10px; padding: 10px 13px; color: #d3d5db; font: 8px var(--mono); letter-spacing: .09em; background: rgba(13,15,21,.58); border: 1px solid rgba(226,230,255,.14); backdrop-filter: blur(12px); }
 .room-availability .status-pulse { width: 6px; height: 6px; }
 .room-zoom-controls { position: absolute; z-index: 3; top: 34%; right: var(--page-gutter); display: grid; justify-items: center; gap: 5px; padding: 6px; background: rgba(12,14,20,.72); border: 1px solid rgba(226,230,255,.16); backdrop-filter: blur(14px); transform: translateY(-50%); }
@@ -420,6 +429,9 @@ body.studio-lights-on .fallback-window { color: #302839; background: linear-grad
   .room-intro h1 { margin-top: 14px; font-size: clamp(39px,11vw,56px); }
   .room-intro p { margin-top: 9px; font-size: 11px; }
   .room-work-link { min-height: 40px; margin-top: 14px; font-size: 10px; }
+  .room-pet-trigger { right: 12px; bottom: 112px; min-height: 46px; }
+  .room-pet-trigger-icon { width: 32px; height: 32px; }
+  .room-pet-reaction { right: 12px; bottom: 166px; }
   .room-availability { top: 83px; right: var(--page-gutter); padding: 7px 9px; font-size: 7px; }
   .room-zoom-controls { top: 30%; right: 12px; gap: 4px; padding: 4px; }
   .room-zoom-button { width: 30px; height: 30px; font-size: 18px; }
