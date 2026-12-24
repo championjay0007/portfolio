@@ -2,8 +2,6 @@
 
 A responsive, framework-free portfolio built with semantic HTML, CSS and JavaScript. The opening is a Three.js room: a character enters through the doorway, walks to the desk and sits down while the camera follows. The room's walls carry the portfolio story; move the pointer horizontally, drag, use the wall controls, or press the arrow keys to look around. The project cards, contact details and social links are configured in one place.
 
-The page also includes an explorable 3D campus with eight portfolio destinations, keyboard and mobile movement controls, collision boundaries, a campus map and direct links back to the existing content sections.
-
 ## Run locally
 
 Open `index.html` in a browser, or serve this folder with any static file server. For example:

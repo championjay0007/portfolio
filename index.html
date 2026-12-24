@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090a0d">
-    <meta name="description" content="Championjay Technology — creative full-stack development, software engineering, and digital product design.">
-    <title>Championjay Technology — Digital experiences, engineered.</title>
+    <meta name="description" content="Babatunde James — full-stack developer building practical web applications, software products and digital experiences.">
+    <title>Babatunde James — Full-Stack Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script type="module" src="js/three-scene.js?v=room-tour-39"></script>
-    <script type="module" src="js/campus-scene.js?v=campus-2"></script>
     <script type="module" src="js/tech-globe.js?v=globe-6"></script>
     <script type="module" src="js/process-scene.js?v=process-4"></script>
     <script src="js/animations.js?v=room-tour" defer></script>
@@ -40,9 +39,9 @@
     <div class="cursor-ring" aria-hidden="true"></div>
 
     <header class="site-header" id="top">
-      <a class="brand" href="#top" aria-label="Championjay Technology home">
-        <span class="brand-mark">CJ<span>.</span></span>
-        <span class="brand-name">CHAMPIONJAY <span>TECHNOLOGY</span></span>
+      <a class="brand" href="#top" aria-label="Babatunde James home">
+        <span class="brand-mark brand-photo"><img src="./assets/images/championjay-portrait.png" alt="" aria-hidden="true"></span>
+        <span class="brand-name">BABATUNDE JAMES <span>FULL-STACK DEVELOPER</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
         <span></span><span></span>
@@ -65,10 +64,23 @@
         </div>
         <div class="room-vignette" aria-hidden="true"></div>
         <div class="room-intro">
-          <span class="room-kicker"><i class="status-pulse"></i> CHAMPIONJAY TECHNOLOGY · DIGITAL STUDIO</span>
-          <h1 id="room-title">Come on <span>in.</span></h1>
-          <p>A portfolio you can walk into.<br>Find a wall. Stay a while.</p>
-          <a class="room-work-link" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
+          <span class="room-kicker"><i class="status-pulse"></i> AVAILABLE FOR FULL-TIME &amp; REMOTE OPPORTUNITIES</span>
+          <p class="room-name">Babatunde James · Full-Stack Developer</p>
+          <h1 id="room-title">I build reliable web applications and <span>business platforms.</span></h1>
+          <p class="room-summary">7+ years of practical experience turning requirements into maintainable, real-world digital products with PHP, Laravel, Python and modern JavaScript.</p>
+          <div class="room-hero-actions">
+            <a class="room-work-link" href="#work">View projects <span aria-hidden="true">↗</span></a>
+            <a class="room-contact-link" href="#contact">Hire me <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="room-proof-row" aria-label="Professional proof points">
+            <a href="#work"><strong>10</strong><span>featured projects</span></a>
+            <a href="#technology"><strong>7+</strong><span>years experience</span></a>
+            <a href="#expertise"><strong>Full-stack</strong><span>web &amp; software</span></a>
+          </div>
+          <div class="room-social-row" aria-label="Professional links">
+            <a href="https://github.com/championjay0007" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="mailto:championjaytech@gmail.com">Email ↗</a>
+          </div>
         </div>
         <button type="button" class="room-pet-trigger" aria-describedby="room-pet-reaction">
           <span class="room-pet-trigger-icon" aria-hidden="true">🐾</span>
@@ -101,50 +113,11 @@
           </button>
           <button type="button" class="room-replay">↺ <span>REPLAY ARRIVAL</span></button>
         </div>
-        <p class="sr-only" id="room-announcement" aria-live="polite">Entering the Championjay Technology studio. Use the wall navigation or move your pointer to look around.</p>
+        <p class="sr-only" id="room-announcement" aria-live="polite">Entering Babatunde James's portfolio studio. Use the wall navigation or move your pointer to look around.</p>
       </section>
 
       <section class="intro-strip" aria-label="Introduction">
         <span>THOUGHTFUL BY DESIGN</span><i></i><span>ENGINEERED FOR IMPACT</span><i></i><span>BUILT FOR WHAT'S NEXT</span>
-      </section>
-
-      <section class="campus-experience" id="campus" aria-labelledby="campus-title">
-        <canvas id="campus-canvas" aria-label="Explorable Championjay Technology campus"></canvas>
-        <div class="campus-fallback" aria-hidden="true">
-          <strong>CHAMPIONJAY CAMPUS</strong>
-          <span>Use the destination list to explore the portfolio.</span>
-        </div>
-        <header class="campus-hud">
-          <div>
-            <span class="campus-kicker">CHAMPIONJAY TECHNOLOGY / 3D CAMPUS</span>
-            <h2 id="campus-title">Explore the campus.</h2>
-          </div>
-          <button type="button" class="campus-map-toggle" aria-expanded="false" aria-controls="campus-map">Campus map</button>
-        </header>
-        <aside class="campus-map" id="campus-map" aria-label="Campus destinations">
-          <span class="campus-map-title">DESTINATIONS</span>
-          <div class="campus-destinations"></div>
-        </aside>
-        <div class="campus-interaction" role="status" aria-live="polite">
-          <small id="campus-interaction-kicker">CAMPUS</small>
-          <strong id="campus-interaction-name">Choose a destination</strong>
-          <span id="campus-interaction-copy">Use WASD or the campus controls.</span>
-          <button type="button" id="campus-enter">Open destination <span aria-hidden="true">↗</span></button>
-        </div>
-        <div class="campus-controls" aria-label="Desktop movement controls">
-          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
-          <small>MOVE</small>
-          <span><kbd>SHIFT</kbd></span>
-          <small>RUN</small>
-          <span><kbd>E</kbd></span>
-          <small>ENTER</small>
-        </div>
-        <div class="campus-mobile-controls" aria-label="Mobile campus controls">
-          <button type="button" data-campus-key="w" aria-label="Move forward">▲</button>
-          <button type="button" data-campus-key="a" aria-label="Move left">◀</button>
-          <button type="button" data-campus-key="s" aria-label="Move backward">▼</button>
-          <button type="button" data-campus-key="d" aria-label="Move right">▶</button>
-        </div>
       </section>
 
       <section class="section about-section section-shell" id="about">
@@ -326,10 +299,38 @@
       <section class="numbers-section section-shell" aria-labelledby="numbers-title">
         <div class="numbers-intro reveal"><span class="eyebrow">07 — THE WORK, IN PERSPECTIVE</span><h2 id="numbers-title">Thoughtful work.<br><span class="muted-title">Never made-up numbers.</span></h2><p>I believe in showing work honestly. I’ll share verified project details and experience here as they’re ready.</p></div>
         <div class="numbers-grid reveal">
-          <div class="number-card"><span class="number-value">—</span><span class="number-label">COMPLETED PROJECTS</span><span class="number-note">Details coming soon</span></div>
-          <div class="number-card"><span class="number-value">—</span><span class="number-label">TECHNOLOGIES USED</span><span class="number-note">Details coming soon</span></div>
+          <div class="number-card"><span class="number-value">10</span><span class="number-label">PORTFOLIO PROJECTS</span><span class="number-note">Listed in this portfolio</span></div>
+          <div class="number-card"><span class="number-value">13</span><span class="number-label">TOOLS IN TOOLKIT</span><span class="number-note">Listed in this portfolio</span></div>
           <div class="number-card"><span class="number-value">—</span><span class="number-label">HAPPY CLIENTS</span><span class="number-note">Details coming soon</span></div>
-          <div class="number-card"><span class="number-value">—</span><span class="number-label">YEARS OF EXPERIENCE</span><span class="number-note">Details coming soon</span></div>
+          <div class="number-card"><span class="number-value">7+</span><span class="number-label">YEARS OF EXPERIENCE</span><span class="number-note">Practical development experience</span></div>
+        </div>
+      </section>
+
+      <section class="section experience-section section-shell" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading reveal"><span class="eyebrow">08 — EXPERIENCE</span><span class="section-index">PRACTICAL · PRODUCT-MINDED · INDEPENDENT</span></div>
+        <div class="experience-layout">
+          <div class="experience-intro reveal">
+            <h2 id="experience-title">Experience built through <span class="serif-accent">real work.</span></h2>
+            <p>My background is practical: I’ve spent 7+ years learning, building, debugging and delivering digital solutions across web development, software and business needs.</p>
+          </div>
+          <div class="experience-timeline reveal">
+            <article><span>NOW</span><div><h3>Full-stack digital product development</h3><p>Building websites, web applications, business platforms and software solutions from requirements through deployment.</p></div></article>
+            <article><span>BUILD</span><div><h3>End-to-end project delivery</h3><p>Working across frontend, backend, databases, UI/UX, content systems, optimization and ongoing improvement.</p></div></article>
+            <article><span>FOUNDATION</span><div><h3>Self-taught, practical engineering</h3><p>A learning journey grounded in continuous experimentation, real project work and solving concrete problems.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-section section-shell" aria-labelledby="why-title">
+        <div class="why-heading reveal">
+          <span class="eyebrow">WHY WORK WITH ME</span>
+          <h2 id="why-title">One developer.<br><span class="serif-accent">Many moving parts.</span></h2>
+        </div>
+        <div class="why-grid reveal">
+          <article><span>01</span><h3>Practical problem-solving</h3><p>I translate requirements into useful, maintainable digital solutions.</p></article>
+          <article><span>02</span><h3>Full-stack range</h3><p>I can connect the interface, application logic, database and deployment workflow.</p></article>
+          <article><span>03</span><h3>Independent ownership</h3><p>I can take responsibility for work from discovery and planning through delivery.</p></article>
+          <article><span>04</span><h3>Business-aware thinking</h3><p>I consider usability, operations, branding and real-world outcomes—not just code.</p></article>
         </div>
       </section>
 
@@ -377,12 +378,12 @@
 
     <footer class="site-footer">
       <div class="footer-main section-shell">
-        <a class="footer-brand" href="#top"><span class="brand-mark">CJ<span>.</span></span><span>CHAMPIONJAY<br>TECHNOLOGY</span></a>
+        <a class="footer-brand" href="#top"><span class="brand-mark brand-photo"><img src="./assets/images/championjay-portrait.png" alt="" aria-hidden="true"></span><span>BABATUNDE JAMES<br>FULL-STACK DEVELOPER</span></a>
         <p>Turning Ideas Into<br><span class="serif-accent">Digital Reality.</span></p>
         <nav class="footer-nav" aria-label="Footer navigation"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
         <div class="footer-social"><a data-social="github" href="#contact" aria-label="GitHub profile (configure URL)">GH <span>↗</span></a><a data-social="linkedin" href="#contact" aria-label="LinkedIn profile (configure URL)">IN <span>↗</span></a><a data-social="instagram" href="#contact" aria-label="Instagram profile (configure URL)">IG <span>↗</span></a></div>
       </div>
-      <div class="footer-bottom section-shell"><span>© <span id="current-year"></span> CHAMPIONJAY TECHNOLOGY</span><span>DESIGNED WITH INTENTION. BUILT WITH CARE.</span><a href="#top">BACK TO TOP ↑</a></div>
+      <div class="footer-bottom section-shell"><span>© <span id="current-year"></span> BABATUNDE JAMES</span><span>DESIGNED WITH INTENTION. BUILT WITH CARE.</span><a href="#top">BACK TO TOP ↑</a></div>
     </footer>
   </body>
 </html>

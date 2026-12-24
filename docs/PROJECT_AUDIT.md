@@ -33,6 +33,8 @@
 - Services.
 - Process.
 - Statistics.
+- Experience.
+- Why work with me.
 - Contact.
 - Footer.
 
@@ -61,19 +63,11 @@
 - The application is a large monolithic static implementation.
 - Several Three.js scenes depend on external CDNs.
 - The 3D room is substantial enough to affect initial-load and mobile rendering cost.
-- GitHub Pages deployment is documented but not automated.
+- GitHub Pages deployment is documented and has a workflow.
 - No automated browser, unit or production build test suite.
-- The campus brief requires a playable character and explorable environment that do not yet exist.
-- The existing room is not an eight-location campus.
+- The portfolio depends on external CDNs for Three.js, GSAP and fonts.
+- Third-party project previews can introduce external resource, CSP and embed failures outside this repository.
 
 ## Proposed upgrade architecture
 
-Preserve the static deployment model initially to avoid an unnecessary framework migration. Add:
-
-- A campus configuration module for locations, bounds and building metadata.
-- Reusable interaction and destination systems.
-- An independent campus scene with character controls and collision.
-- A persistent HTML/HUD layer for ordinary portfolio navigation.
-- Local/static asset fallbacks for CDN failures.
-- A lightweight local development and validation workflow.
-- GitHub Actions deployment for GitHub Pages.
+Preserve the static deployment model and studio-first portfolio experience. Improve the existing room, page performance, accessibility and fallback behavior without removing any portfolio content or adding a separate campus scene.
